@@ -11,22 +11,14 @@ import java.util.List;
 @Getter
 @Setter
 public class Candidate {
-
-
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @OneToOne(cascade = CascadeType.ALL)
     @JsonIgnoreProperties("")
     private User user;
-
-
     @ManyToMany(mappedBy = "candidateList")
     @JsonIgnoreProperties("candidateList")
     private List<Session> sessionList;
-
-
-
-
 
 }

@@ -17,11 +17,27 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
+
+
     private final String secret = "qwertyuiopasdfghjklasdfghjwertyu345678werty";
     private final SecretKey key = Keys.hmacShaKeyFor(secret.getBytes());
 
     public String generateToken(Authentication authentication) {
         User user = (User) authentication.getPrincipal();
+        String username = user.getUsername();
+        Role role = user.getRole();
+        return Jwts.builder()
+                .claims()
+                .subject(username)
+                .issuedAt(new Date())
+                .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 10))
+                .and()
+                .claim("role", role.name())
+                .signWith(key,SignatureAlgorithm.HS256)
+                .compact();
+    }
+
+    public String generateToken(User user) {
         String username = user.getUsername();
         Role role = user.getRole();
         return Jwts.builder()

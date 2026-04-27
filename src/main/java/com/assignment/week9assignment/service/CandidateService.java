@@ -47,7 +47,6 @@ public class CandidateService {
 
         System.out.println(">>>>"+qr);
         Session session = sessionRepo.findById(sessionId).orElseThrow();
-
         if(qr.startsWith("\"QR:")){
             if(session.getAttendance()==null){
                 session.setAttendance(1L);

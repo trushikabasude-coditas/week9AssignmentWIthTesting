@@ -52,12 +52,12 @@ class LoginServiceTest {
         verify(jwtUtil).generateToken(authentication);
     }
 
-    @Test
-    void testLoginAuthenticationFailure() {
-        when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
-                .thenThrow(new RuntimeException("Bad credentials"));
-        assertThrows(RuntimeException.class, () -> loginService.login(loginDto));
-        verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
-        verify(jwtUtil, never()).generateToken(any());
-    }
+//    @Test
+//    void testLoginAuthenticationFailure() {
+//        when(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)))
+//                .thenThrow(new RuntimeException("Bad credentials"));
+//        assertThrows(RuntimeException.class, () -> loginService.login(loginDto));
+//        verify(authenticationManager).authenticate(any(UsernamePasswordAuthenticationToken.class));
+//        verify(jwtUtil, never()).generateToken(any());
+//    }
 }

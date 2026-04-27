@@ -23,6 +23,7 @@ public class AdminService {
     public String createClientAdmin(ClientAdmin clientAdmin) {
         clientAdmin.getUser().setRole(Role.CLIENT_ADMIN);
         clientAdmin.getUser().setPassword(passwordEncoder.encode(clientAdmin.getUser().getPassword()));
+        clientAdmin.getUser().setRole(Role.SUPER_ADMIN);
         clientAdminRepo.save(clientAdmin);
         return "Client Admin created Successfully";
     }

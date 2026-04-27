@@ -121,7 +121,6 @@ class CandidateServiceTest {
 
         when(sessionRepo.findById(sessionId)).thenReturn(Optional.of(session));
 
-        assertThrows(RuntimeException.class,
-                () -> service.showQR("INVALID", sessionId));
+        assertThrows(RuntimeException.class, () -> service.showQR("INVALID", sessionId));
     }
 }

@@ -39,19 +39,21 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return   http
+          http
                 .csrf(csrf->csrf.disable())
                 .authorizeHttpRequests(auth-> auth
-                        .requestMatchers("/login").permitAll()
+                        .requestMatchers("/login","/adminWork/create/clientAdmin").permitAll()
                         .requestMatchers("/adminWork","/candidateWrok","/clientAdminWork","/superAdminWork").hasRole("SUPER_ADMIN")
                         .requestMatchers("/candidateWrok","/clientAdminWork","/adminWork").hasRole("ADMIN")
                         .requestMatchers("/candidateWrok","/clientAdminWork").hasRole("CLIENT_ADMIN")
                         .anyRequest().authenticated())
                 .sessionManagement( session->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .userDetailsService(userService)
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
-                .build();
+          return http.build();
+
+
     }
 
 
