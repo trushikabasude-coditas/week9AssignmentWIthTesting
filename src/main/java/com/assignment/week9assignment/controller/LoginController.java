@@ -10,10 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 public class LoginController {
-
     private final LoginService loginService;
-
-
     @PostMapping("/login")
     public String login(@RequestBody LoginDto loginDto){
         return loginService.login(loginDto);
